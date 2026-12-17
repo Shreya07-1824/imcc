@@ -1,0 +1,56 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+df=pd.read_csv("D:\mesimcc\python\dec15\sales.csv")
+print(df)
+
+
+#calculate revenue fo reach order
+
+df["Revenue"]=df["Quantity"]*df["Price"]
+print(df)
+
+
+
+
+#pie chart - category wise quantity sold
+# cat_qty = df.groupby("Category")["Quantity"].sum()
+
+# plt.figure(figsize=(6, 6))
+# plt.pie(
+#     cat_qty.values,
+#     labels=cat_qty.index,
+#     autopct="%1.1f%%",
+#     startangle=90,
+#     colors=["pink", "purple", "powderblue", "orange"]
+# )
+
+# plt.title("Category-wise Quantity Sold")
+# plt.show()
+
+
+
+#Scaatter plot-quantity vs Revenue
+# plt.scatter(
+#     df["Quantity"],
+#     df["Revenue"],
+#     color="green",
+#     s=80
+# )
+# plt.title("Quantity vs revenue")
+# plt.xlabel("Quantity")
+# plt.ylabel("Revenue")
+# plt.grid(True)
+# plt.show()
+
+#line plot -revenue by order
+plt.plot(df["OrderID"],
+         df["Revenue"],
+         color="purple",
+         marker="*"
+)
+plt.title("Quantity vs revenue")
+plt.xlabel("OrderID")
+plt.ylabel("Revenue") 
+plt.grid(False)
+plt.show()
+

@@ -1,0 +1,9 @@
+Python Assessment 3
+case study 1:
+
+using tips dataset
+1.extraxt total bill and tip as Numpy arrays.(2m)
+2.detect missing values in tip and total bill(5m)
+3.fill missing tip with the median(5m)
+4.rank customers by tip percentage(5m)
+5.scatter plot:total bill vs tip(8M)
