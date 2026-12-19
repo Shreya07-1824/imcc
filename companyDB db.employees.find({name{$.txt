@@ -1,0 +1,14 @@
+companyDB> db.employees.find({name:{$regex:'^s',$options:'i'}})
+
+ db.employees.find({name:{$regex:/a/,$options:'i'}})
+
+companyDB> db.employees.find({},{name:1,salary:1,_id:0})
+db.employees.find({ _id:ObjectId('6b20d85878f4fc60da3fc0d6')},{name:1,salary:1,_id:0})
+
+companyDB> db.employees.updateMany({dept_id:{$in:[101,102]}},{$set:{salary:null}})
+companyDB> db.employees.updateMany({dept_id:{$in:[101,102]}},{$unset:{salary:" "}})
+
+const department=db.department.findOne({dname:'marketing'})
+
+college> db.staff.find({dept_id:department.dept_id}).count()
+2
